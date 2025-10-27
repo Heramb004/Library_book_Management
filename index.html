@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-content">
+        <!-- Logo -->
+        <a href="#" class="logo-link" onclick="showPage('home')">
+          <div class="logo-icon">
+            <span class="material-icons">menu_book</span>
+            <div class="logo-glow"></div>
+          </div>
+          <span class="logo-text">LibraryMS</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="nav-items">
+          <a href="#" class="nav-item active" onclick="showPage('home')" data-page="home">
+            <span class="material-icons">home</span>
+            <span>Home</span>
+            <div class="nav-indicator"></div>
+          </a>
+          <a href="#" class="nav-item" onclick="showPage('books')" data-page="books">
+            <span class="material-icons">menu_book</span>
+            <span>Books</span>
+            <div class="nav-indicator"></div>
+          </a>
+          <a href="#" class="nav-item" onclick="showPage('issue')" data-page="issue">
+            <span class="material-icons">assignment_return</span>
+            <span>Issue/Return</span>
+            <div class="nav-indicator"></div>
+          </a>
+          <a href="#" class="nav-item" onclick="showPage('records')" data-page="records">
+            <span class="material-icons">groups</span>
+            <span>Issued Records</span>
+            <div class="nav-indicator"></div>
+          </a>
+          <a href="#" class="nav-item" onclick="showPage('admin')" data-page="admin">
+            <span class="material-icons">settings</span>
+            <span>Admin</span>
+            <div class="nav-indicator"></div>
+          </a>
+        </div>
+
+        <!-- Theme Toggle & Mobile Menu -->
+        <div class="nav-controls">
+          <div class="theme-dropdown">
+            <button class="theme-toggle" onclick="toggleThemeDropdown()">
+              <span class="material-icons sun-icon">light_mode</span>
+              <span class="material-icons moon-icon">dark_mode</span>
+            </button>
+            <div class="theme-menu" id="themeMenu">
+              <button onclick="setTheme('light')">
+                <span class="material-icons">light_mode</span>
+                <span>Light</span>
+              </button>
+              <button onclick="setTheme('dark')">
+                <span class="material-icons">dark_mode</span>
+                <span>Dark</span>
+              </button>
+              <button onclick="setTheme('system')">
+                <span class="material-icons">desktop_windows</span>
+                <span>System</span>
+              </button>
+            </div>
+          </div>
+
+          <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <span class="material-icons menu-icon">menu</span>
+            <span class="material-icons close-icon">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-content">
+          <a href="#" class="mobile-nav-item active" onclick="showPage('home'); closeMobileMenu()" data-page="home">
+            <span class="material-icons">home</span>
+            <span>Home</span>
+          </a>
+          <a href="#" class="mobile-nav-item" onclick="showPage('books'); closeMobileMenu()" data-page="books">
+            <span class="material-icons">menu_book</span>
+            <span>Books</span>
+          </a>
+          <a href="#" class="mobile-nav-item" onclick="showPage('issue'); closeMobileMenu()" data-page="issue">
+            <span class="material-icons">assignment_return</span>
+            <span>Issue/Return</span>
+          </a>
+          <a href="#" class="mobile-nav-item" onclick="showPage('records'); closeMobileMenu()" data-page="records">
+            <span class="material-icons">groups</span>
+            <span>Issued Records</span>
+          </a>
+          <a href="#" class="mobile-nav-item" onclick="showPage('admin'); closeMobileMenu()" data-page="admin">
+            <span class="material-icons">settings</span>
+            <span>Admin</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="material-icons">auto_awesome</span>
+              <span>Modern Library Management</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="gradient-text">Library Management</span><br/>
+              <span>System</span>
+            </h1>
+
+            <p class="hero-description">
+              Streamline your library operations with our comprehensive management system. 
+              Track books, manage students, and gain insights with powerful analytics.
+            </p>
+
+            <div class="hero-buttons">
+              <button class="btn btn-primary" onclick="showPage('books')">
+                <span>Browse Books</span>
+                <span class="material-icons">arrow_forward</span>
+              </button>
+              <button class="btn btn-outline" onclick="showPage('admin')">
+                <span>Admin Dashboard</span>
+                <span class="material-icons">analytics</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="floating-elements">
+          <span class="material-icons floating-icon floating-1">menu_book</span>
+          <span class="material-icons floating-icon floating-2">groups</span>
+          <span class="material-icons floating-icon floating-3">assignment_return</span>
+        </div>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="stats-section">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="material-icons">menu_book</span>
+              <div class="stat-value" id="totalBooks">0</div>
+              <div class="stat-label">Total Books</div>
+            </div>
+            <div class="stat-card">
+              <span class="material-icons">groups</span>
+              <div class="stat-value" id="totalStudents">0</div>
+              <div class="stat-label">Active Students</div>
+            </div>
+            <div class="stat-card">
+              <span class="material-icons">assignment_return</span>
+              <div class="stat-value" id="issuedBooks">0</div>
+              <div class="stat-label">Books Issued</div>
+            </div>
+            <div class="stat-card">
+              <span class="material-icons">auto_awesome</span>
+              <div class="stat-value" id="availableBooks">0</div>
+              <div class="stat-label">Available Books</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="gradient-text">Powerful Features</span>
+            </h2>
+            <p class="section-description">
+              Everything you need to manage your library efficiently and effectively
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-card" onclick="showPage('books')">
+              <div class="feature-icon primary">
+                <span class="material-icons">menu_book</span>
+                <div class="icon-glow"></div>
+              </div>
+              <h3>Book Management</h3>
+              <p>Comprehensive catalog with search, filter, and categorization features</p>
+            </div>
+            <div class="feature-card" onclick="showPage('records')">
+              <div class="feature-icon secondary">
+                <span class="material-icons">school</span>
+                <div class="icon-glow"></div>
+              </div>
+              <h3>Student Records</h3>
+              <p>Track student information and borrowing history efficiently</p>
+            </div>
+            <div class="feature-card" onclick="showPage('issue')">
+              <div class="feature-icon accent">
+                <span class="material-icons">assignment_return</span>
+                <div class="icon-glow"></div>
+              </div>
+              <h3>Issue & Return</h3>
+              <p>Streamlined book issuing and return process with due date tracking</p>
+            </div>
+            <div class="feature-card" onclick="showPage('admin')">
+              <div class="feature-icon chart">
+                <span class="material-icons">analytics</span>
+                <div class="icon-glow"></div>
+              </div>
+              <h3>Analytics Dashboard</h3>
+              <p>Real-time insights and statistics for better library management</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-content">
+            <div class="footer-logo">
+              <span class="material-icons">menu_book</span>
+              <span class="gradient-text">LibraryMS</span>
+            </div>
+            <p>© 2025 Library Management System. Built with modern technology for efficient library operations. <br> Made by Jay Bagdane</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Books Page -->
+    <div id="books-page" class="page">
+      <div class="page-header">
+        <div class="container">
+          <h1 class="page-title">
+            <span class="material-icons">menu_book</span> Book Collection
+          </h1>
+          <p class="page-description">Browse and search through our extensive library collection</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Search and Filters -->
+        <div class="search-section">
+          <div class="search-bar">
+            <span class="material-icons">search</span>
+            <input type="text" id="bookSearch" placeholder="Search books by title, author, or ISBN..." oninput="filterBooks()">
+          </div>
+          
+          <div class="filters">
+            <select id="statusFilter" onchange="filterBooks()">
+              <option value="">All Status</option>
+              <option value="Available">Available</option>
+              <option value="Issued">Issued</option>
+              <option value="Reserved">Reserved</option>
+            </select>
+            
+            <select id="categoryFilter" onchange="filterBooks()">
+              <option value="">All Categories</option>
+              <option value="Fiction">Fiction</option>
+              <option value="Science">Science</option>
+              <option value="History">History</option>
+              <option value="Technology">Technology</option>
+              <option value="Biography">Biography</option>
+            </select>
+            
+            <select id="sortBy" onchange="sortBooks()">
+              <option value="title">Sort by Title</option>
+              <option value="author">Sort by Author</option>
+              <option value="year">Sort by Year</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Books Grid -->
+        <div class="books-grid" id="booksGrid">
+          <!-- Books will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Issue/Return Page -->
+    <div id="issue-page" class="page">
+      <div class="page-header">
+        <div class="container">
+          <h1 class="page-title">
+            <span class="material-icons">assignment_return</span> Issue & Return Books
+          </h1>
+          <p class="page-description">Manage book transactions efficiently</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="forms-container">
+          <!-- Issue Book Form -->
+          <div class="form-card">
+            <h2>Issue Book</h2>
+            <form id="issueForm" onsubmit="issueBook(event)">
+              <div class="form-group">
+                <input type="text" id="issueStudentId" required>
+                <label>Student ID</label>
+              </div>
+              <div class="form-group">
+                <input type="text" id="issueStudentName" required>
+                <label>Student Name</label>
+              </div>
+              <div class="form-group">
+                <input type="text" id="issueBookId" required>
+                <label>Book ID</label>
+              </div>
+              <div class="form-group">
+                <input type="date" id="issueDueDate" required>
+                <label>Due Date</label>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <span>Issue Book</span>
+                <span class="material-icons">add</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Return Book Form -->
+          <div class="form-card">
+            <h2>Return Book</h2>
+            <form id="returnForm" onsubmit="returnBook(event)">
+              <div class="form-group">
+                <input type="text" id="returnStudentId" required>
+                <label>Student ID</label>
+              </div>
+              <div class="form-group">
+                <input type="text" id="returnBookId" required>
+                <label>Book ID</label>
+              </div>
+              <button type="submit" class="btn btn-secondary">
+                <span>Return Book</span>
+                <span class="material-icons">check</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="quick-reference">
+          <h3>Quick Reference</h3>
+          <div class="reference-grid">
+            <div class="reference-item">
+              <strong>Available Books</strong>
+              <span id="quickAvailableBooks">0 books available</span>
+            </div>
+            <div class="reference-item">
+              <strong>Currently Issued</strong>
+              <span id="quickIssuedBooks">0 books issued</span>
+            </div>
+            <div class="reference-item">
+              <strong>Overdue Books</strong>
+              <span id="quickOverdueBooks">0 books overdue</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Issued Records Page -->
+    <div id="records-page" class="page">
+      <div class="page-header">
+        <div class="container">
+          <h1 class="page-title">
+            <span class="material-icons">supervised_user_circle</span> Issued Records
+          </h1>
+          <p class="page-description">View all issued book records</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Records Stats -->
+        <div class="records-stats">
+          <div class="stat-card">
+            <span class="material-icons">assignment</span>
+            <div class="stat-value" id="totalIssued">0</div>
+            <div class="stat-label">Total Issued</div>
+          </div>
+          <div class="stat-card">
+            <span class="material-icons">warning</span>
+            <div class="stat-value" id="overdueCount">0</div>
+            <div class="stat-label">Overdue</div>
+          </div>
+          <div class="stat-card">
+            <span class="material-icons">schedule</span>
+            <div class="stat-value" id="dueSoonCount">0</div>
+            <div class="stat-label">Due Soon</div>
+          </div>
+        </div>
+
+        <!-- Records Table -->
+        <div class="table-container">
+          <table class="records-table">
+            <thead>
+              <tr>
+                <th onclick="sortRecords('student_id')">Student ID <span class="material-icons">swap_vert</span></th>
+                <th onclick="sortRecords('student_name')">Student Name <span class="material-icons">swap_vert</span></th>
+                <th onclick="sortRecords('book_title')">Book Title <span class="material-icons">swap_vert</span></th>
+                <th onclick="sortRecords('issue_date')">Issue Date <span class="material-icons">swap_vert</span></th>
+                <th onclick="sortRecords('due_date')">Due Date <span class="material-icons">swap_vert</span></th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody">
+              <!-- Records will be populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Page -->
+    <div id="admin-page" class="page">
+      <div class="page-header">
+        <div class="container">
+          <h1 class="page-title">
+            <span class="material-icons">admin_panel_settings</span> Admin Dashboard
+          </h1>
+          <p class="page-description">Manage your library system and view analytics</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Dashboard Stats -->
+        <div class="dashboard-stats">
+          <div class="stat-card">
+            <span class="material-icons">menu_book</span>
+            <div class="stat-value" id="adminTotalBooks">0</div>
+            <div class="stat-label">Total Books</div>
+            <div class="stat-change positive" id="booksChange">+0 this month</div>
+          </div>
+          <div class="stat-card">
+            <span class="material-icons">groups</span>
+            <div class="stat-value" id="adminTotalStudents">0</div>
+            <div class="stat-label">Active Students</div>
+            <div class="stat-change positive" id="studentsChange">+0 this month</div>
+          </div>
+          <div class="stat-card">
+            <span class="material-icons">trending_up</span>
+            <div class="stat-value" id="utilizationRate">0%</div>
+            <div class="stat-label">Utilization Rate</div>
+            <div class="stat-change positive" id="utilizationChange">+0% this month</div>
+          </div>
+          <div class="stat-card">
+            <span class="material-icons">schedule</span>
+            <div class="stat-value" id="overdueBooks">0</div>
+            <div class="stat-label">Overdue Books</div>
+            <div class="stat-change negative" id="overdueChange">-0 this week</div>
+          </div>
+        </div>
+
+        <!-- Admin Actions -->
+        <div class="admin-actions">
+          <button class="btn btn-primary" onclick="openAddBookModal()">
+            <span class="material-icons">add</span>
+            <span>Add New Book</span>
+          </button>
+          <button class="btn btn-primary" onclick="openAddStudentModal()">
+            <span class="material-icons">person_add</span>
+            <span>Add Student</span>
+          </button>
+          <button class="btn btn-outline" onclick="exportData()">
+            <span class="material-icons">download</span>
+            <span>Export Data</span>
+          </button>
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div class="quick-actions-section">
+          <h3>Quick Actions</h3>
+          <div class="quick-actions-grid">
+            <div class="quick-action-card" onclick="showPage('books')">
+              <span class="material-icons">library_books</span>
+              <span>Manage Books</span>
+            </div>
+            <div class="quick-action-card" onclick="showPage('issue')">
+              <span class="material-icons">swap_horiz</span>
+              <span>Issue/Return Books</span>
+            </div>
+            <div class="quick-action-card" onclick="showPage('records')">
+              <span class="material-icons">history</span>
+              <span>View Records</span>
+            </div>
+            <div class="quick-action-card" onclick="showStudentList()">
+              <span class="material-icons">people</span>
+              <span>Manage Students</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Students List Section -->
+        <div id="studentsSection" class="students-section" style="display: none;">
+          <div class="section-header">
+            <h3>Student Management</h3>
+            <button class="btn btn-primary" onclick="openAddStudentModal()">
+              <span class="material-icons">person_add</span>
+              <span>Add New Student</span>
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="records-table">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Student Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Department</th>
+                  <th>Currently Issued</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <!-- Students will be populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+          <div class="chart-card">
+            <h3>Monthly Transactions</h3>
+            <div class="chart-placeholder">
+              <span class="material-icons">bar_chart</span>
+              <p>Chart visualization would go here</p>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Category Distribution</h3>
+            <div class="chart-placeholder">
+              <span class="material-icons">pie_chart</span>
+              <p>Pie chart visualization would go here</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Book Modal -->
+  <div id="addBookModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add New Book</h2>
+        <button class="modal-close" onclick="closeAddBookModal()">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <form id="addBookForm" onsubmit="addBook(event)">
+        <div class="form-group">
+          <input type="text" id="bookTitle" required>
+          <label>Book Title</label>
+        </div>
+        <div class="form-group">
+          <input type="text" id="bookAuthor" required>
+          <label>Author</label>
+        </div>
+        <div class="form-group">
+          <input type="text" id="bookIsbn" required>
+          <label>ISBN</label>
+        </div>
+        <div class="form-group">
+          <select id="bookCategory" required>
+            <option value="">Select Category</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Science">Science</option>
+            <option value="History">History</option>
+            <option value="Technology">Technology</option>
+            <option value="Biography">Biography</option>
+          </select>
+          <label>Category</label>
+        </div>
+        <div class="form-group">
+          <input type="number" id="bookYear" required min="1900" max="2030">
+          <label>Publication Year</label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeAddBookModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Student Modal -->
+  <div id="addStudentModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add New Student</h2>
+        <button class="modal-close" onclick="closeAddStudentModal()">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <form id="addStudentForm" onsubmit="addStudent(event)">
+        <div class="form-group">
+          <input type="text" id="studentName" required>
+          <label>Full Name</label>
+        </div>
+        <div class="form-group">
+          <input type="email" id="studentEmail" required>
+          <label>Email</label>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="studentPhone">
+          <label>Phone Number</label>
+        </div>
+        <div class="form-group">
+          <input type="text" id="studentDepartment">
+          <label>Department</label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeAddStudentModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div id="notification" class="notification">
+    <div class="notification-content">
+      <span class="material-icons notification-icon">check_circle</span>
+      <span class="notification-message"></span>
+    </div>
+  </div>
+
+  <!-- Connect external JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
